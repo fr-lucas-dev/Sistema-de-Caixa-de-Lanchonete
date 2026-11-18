@@ -32,6 +32,10 @@ public class Lanchonete{
         "Bebida", "Bebida", "Bebida", "Bebida"
     };
 
+    static int[][] carrinho = new int[MAX_ITENS_CARRINHO][2];
+    static double[] subtotais = new double[MAX_ITENS_CARRINHO];
+    static int qtdItensCarrinho = 0;
+
     public static void main(String[] args) {
 
     }
