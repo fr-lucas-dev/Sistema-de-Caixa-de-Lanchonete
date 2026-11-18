@@ -9,6 +9,32 @@ public class Lanchonete{
     static final int MAX_ITENS_CARRINHO = 20;
     static final int CODIGO_FINALIZAR = 0;
 
+    static int[] codigos = {1, 2, 3, 4, 5, 6, 7, 8, 9, 10};
+
+    static String[] nomes = {
+        "X-Burguer",
+        "X-Salada",
+        "X-Bacon",
+        "Cachorro-Quente",
+        "Batata Frita",
+        "Coxinha de Frango",
+        "Refrigerante Lata (350ml)",
+        "Suco Natural (350ml)",
+        "Agua Mineral (500ml)",
+        "Milkshake (400ml)"
+    };
+
+    static double[] precos = {15.00, 18.00, 22.00, 12.00, 10.00, 7.00, 6.00, 8.00, 4.00, 16.00};
+
+    static String[] categorias = {
+        "Lanche", "Lanche", "Lanche", "Lanche", "Lanche", "Lanche",
+        "Bebida", "Bebida", "Bebida", "Bebida"
+    };
+
+    static int[][] carrinho = new int[MAX_ITENS_CARRINHO][2];
+    static double[] subtotais = new double[MAX_ITENS_CARRINHO];
+    static int qtdItensCarrinho = 0;
+
     public static void main(String[] args) {
 
     }
