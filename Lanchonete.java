@@ -35,14 +35,17 @@ public class Lanchonete{
     static int[][] carrinho = new int[MAX_ITENS_CARRINHO][2];
     static double[] subtotais = new double[MAX_ITENS_CARRINHO];
     static int qtdItensCarrinho = 0;
+    static double valorTotal = 0;
 
     public static void main(String[] args) {
         System.out.println("cardapio da lanchonete");
         System.out.printf("%-35s %s%n", "Lanches", "Preços");
         mostrarCardapio();
         escolherPedido();
+        calcularSubtotal();
     }
 
+    // mostra todo o cardapio do sistema, lendo linha por linha, cada matriz
     static void mostrarCardapio() {
         for (int i = 0; i < nomes.length; i++) {
             System.out.printf("%2d - %-30s R$ %6.2f%n",codigos[i], nomes[i], precos[i]);
@@ -54,32 +57,57 @@ public class Lanchonete{
         Scanner Scan = new Scanner(System.in);
 
         while (true) {
-            System.out.println("-".repeat(45));
-            System.out.print("escolha seu lanche: ");
-            int entrada = Scan.nextInt();
-            try {
+            try { // entrada 0, o estagio de escolher acaba.
+                System.out.println("-".repeat(45));
+                System.out.print("escolha seu lanche: ");
+                int entrada = Scan.nextInt();
+
                 if (entrada == 0) {
                     break;
                 }
 
-                if (entrada < 1 || entrada > 10) {
+                if (entrada < 1 || entrada > 10) { //valida se a entrada foi de 1 a 10, voltando a perguntar o pedido.
                     System.out.println("nosso cardapio apresenta apenas 10 opções");
                     continue;
                 }
 
-            System.out.print("quantidade: ");
-            int quantidade = Scan.nextInt();
-            
-            carrinho[qtdItensCarrinho][0] = entrada;
-            carrinho[qtdItensCarrinho][1] = quantidade;
-            qtdItensCarrinho++;
-            System.out.println("adicionado ao pedido!");
-            
+                System.out.print("quantidade: ");
+                int quantidade = Scan.nextInt();
+
+                if (quantidade < 0) {
+                    System.out.println("essa quantidade não pode ser registrada!");
+                    continue;
+                }
+
+                //vai verificar se não tem esse item na matriz, caso tenha, ele adiciona no pedido anterior o valor
+                boolean itemExistente = false;
+
+                for (int i = 0; i < qtdItensCarrinho; i++) {
+                    if (carrinho[i][0] == entrada) {
+                        carrinho[i][1] += quantidade;
+                        itemExistente = true;
+                        System.out.println("Quantidade atualizada! Total desse item: " + carrinho[i][1]);
+                        break;
+                    }
+                }
+                
+                if (!itemExistente) {
+                carrinho[qtdItensCarrinho][0] = entrada;
+                carrinho[qtdItensCarrinho][1] = quantidade;
+                qtdItensCarrinho++;
+                System.out.println("adicionado ao pedido!");
+                } 
             }
-            catch (InputMismatchException e) {
+            catch (InputMismatchException e) { //alerta de erro, caso o usuário escreva algo de errado.
                 System.out.println("Error! Tente alguma opção dentro do cardapio");
                 Scan.nextLine();
             }
+        }
+    }
+
+    static void calcularSubtotal() { //faz o calculo do valor total do pedido.
+        for (int i = 0; i < qtdItensCarrinho; i++) {
+            valorTotal += carrinho[i][1] * precos[carrinho[i][0] - 1];
         }
     }
 }
