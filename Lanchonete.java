@@ -1,6 +1,6 @@
+import java.util.InputMismatchException;
 import java.util.Scanner;
 public class Lanchonete{
-
     static final double VALOR_1 = 30.0;
     static final double VALOR_2 = 60.0;
     static final double VALOR_3 = 100.0;
@@ -40,11 +40,46 @@ public class Lanchonete{
         System.out.println("cardapio da lanchonete");
         System.out.printf("%-35s %s%n", "Lanches", "Preços");
         mostrarCardapio();
+        escolherPedido();
     }
 
     static void mostrarCardapio() {
         for (int i = 0; i < nomes.length; i++) {
             System.out.printf("%2d - %-30s R$ %6.2f%n",codigos[i], nomes[i], precos[i]);
+        }
+        System.out.println("[0] para terminar o pedido");
+    }
+
+    static void escolherPedido() {
+        Scanner Scan = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("-".repeat(45));
+            System.out.print("escolha seu lanche: ");
+            int entrada = Scan.nextInt();
+            try {
+                if (entrada == 0) {
+                    break;
+                }
+
+                if (entrada < 1 || entrada > 10) {
+                    System.out.println("nosso cardapio apresenta apenas 10 opções");
+                    continue;
+                }
+
+            System.out.print("quantidade: ");
+            int quantidade = Scan.nextInt();
+            
+            carrinho[qtdItensCarrinho][0] = entrada;
+            carrinho[qtdItensCarrinho][1] = quantidade;
+            qtdItensCarrinho++;
+            System.out.println("adicionado ao pedido!");
+            
+            }
+            catch (InputMismatchException e) {
+                System.out.println("Error! Tente alguma opção dentro do cardapio");
+                Scan.nextLine();
+            }
         }
     }
 }
