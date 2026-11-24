@@ -36,13 +36,44 @@ public class Lanchonete{
     static double[] subtotais = new double[MAX_ITENS_CARRINHO];
     static int qtdItensCarrinho = 0;
     static double valorTotal = 0;
+    static Scanner Scan = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("cardapio da lanchonete");
-        System.out.printf("%-35s %s%n", "Lanches", "Preços");
-        mostrarCardapio();
-        escolherPedido();
-        calcularSubtotal();
+        boolean novoPedido = true;
+
+        while (novoPedido) {
+            limparPedido();
+
+            System.out.println("cardapio da lanchonete");
+            System.out.printf("%-35s %s%n", "Lanches", "Preços");
+            mostrarCardapio();
+            escolherPedido();
+            calcularSubtotal();
+            exibirResumoPedido();
+
+            System.out.print("Deseja realizar um novo pedido? (S/N): ");
+            String resposta = Scan.next();
+
+            while (!resposta.equalsIgnoreCase("S") && !resposta.equalsIgnoreCase("N")) {
+                System.out.print("Digite apenas S ou N: ");
+                resposta = Scan.next();
+            }
+
+            novoPedido = resposta.equalsIgnoreCase("S");
+        }
+
+        System.out.println("Caixa encerrado. Obrigado e volte sempre!");
+    }
+
+    // zera o carrinho e o total antes de cada pedido
+    static void limparPedido() {
+        for (int i = 0; i < qtdItensCarrinho; i++) {
+            carrinho[i][0] = 0;
+            carrinho[i][1] = 0;
+            subtotais[i] = 0;
+        }
+        qtdItensCarrinho = 0;
+        valorTotal = 0;
     }
 
     // mostra todo o cardapio do sistema, lendo linha por linha, cada matriz
@@ -54,8 +85,6 @@ public class Lanchonete{
     }
 
     static void escolherPedido() {
-        Scanner Scan = new Scanner(System.in);
-
         while (true) {
             try { // entrada 0, o estagio de escolher acaba.
                 System.out.println("-".repeat(45));
@@ -74,7 +103,7 @@ public class Lanchonete{
                 System.out.print("quantidade: ");
                 int quantidade = Scan.nextInt();
 
-                if (quantidade < 0) {
+                if (quantidade <= 0) {
                     System.out.println("essa quantidade não pode ser registrada!");
                     continue;
                 }
@@ -107,7 +136,46 @@ public class Lanchonete{
 
     static void calcularSubtotal() { //faz o calculo do valor total do pedido.
         for (int i = 0; i < qtdItensCarrinho; i++) {
-            valorTotal += carrinho[i][1] * precos[carrinho[i][0] - 1];
+            subtotais[i] = carrinho[i][1] * precos[carrinho[i][0] - 1];
+            valorTotal += subtotais[i];
         }
+    }
+
+    static double calcularDesconto(double total) {
+        if (total >= VALOR_3) {
+            return DESCONTO_3;
+        } else if (total >= VALOR_2) {
+            return DESCONTO_2;
+        } else if (total >= VALOR_1) {
+            return DESCONTO_1;
+        } else {
+            return 0;
+        }
+    }
+
+    static void exibirResumoPedido() {
+        if (qtdItensCarrinho == 0) {
+            System.out.println("Nenhum item no pedido.");
+            return;
+        }
+
+        double taxa = calcularDesconto(valorTotal);
+        double desconto = valorTotal * taxa;
+        double valorFinal = valorTotal - desconto;
+
+        System.out.println("=".repeat(45));
+        System.out.println("RESUMO DO PEDIDO");
+        System.out.println("=".repeat(45));
+
+        for (int i = 0; i < qtdItensCarrinho; i++) {
+            int indice = carrinho[i][0] - 1;
+            System.out.printf("%2dx %-28s R$ %7.2f%n", carrinho[i][1], nomes[indice], subtotais[i]);
+        }
+
+        System.out.println("-".repeat(45));
+        System.out.printf("%-32s R$ %7.2f%n", "Valor bruto:", valorTotal);
+        System.out.printf("%-30s - R$ %7.2f%n", "Desconto (" + (int) (taxa * 100) + "%):", desconto);
+        System.out.printf("%-32s R$ %7.2f%n", "Valor final:", valorFinal);
+        System.out.println("=".repeat(45));
     }
 }
